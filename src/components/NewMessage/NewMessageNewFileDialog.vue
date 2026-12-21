@@ -64,10 +64,6 @@ import NcTextField from '@nextcloud/vue/components/NcTextField'
 import NewMessageTemplatePreview from './NewMessageTemplatePreview.vue'
 import { useFileTemplates } from '../../composables/useFileTemplates.ts'
 import { useViewer } from '../../composables/useViewer.ts'
-import { ensureFolderExists } from '../../services/DavClient.ts'
-import { createNewFile } from '../../services/filesSharingServices.ts'
-import { useActorStore } from '../../stores/actor.ts'
-import { useSettingsStore } from '../../stores/settings.ts'
 import { useUploadStore } from '../../stores/upload.ts'
 
 export default {
@@ -101,8 +97,6 @@ export default {
 
 		return {
 			openViewer,
-			actorStore: useActorStore(),
-			settingsStore: useSettingsStore(),
 			uploadStore: useUploadStore(),
 			fileTemplateOptions,
 		}
@@ -204,21 +198,20 @@ export default {
 		async handleCreateNewFile() {
 			this.loading = true
 			this.newFileError = ''
-			let filePath = this.settingsStore.attachmentFolder + '/' + this.newFileTitle.replace('/', '')
+			let fileName = this.newFileTitle.replace('/', '')
 
-			if (!filePath.endsWith(this.fileTemplate.extension)) {
-				filePath += this.fileTemplate.extension
+			if (!fileName.endsWith(this.fileTemplate.extension)) {
+				fileName += this.fileTemplate.extension
 			}
 
 			let fileData
 			try {
-				await ensureFolderExists('/files/' + this.actorStore.userId, this.settingsStore.attachmentFolder)
-				const response = await createNewFile({
-					filePath,
+				fileData = await this.uploadStore.createFileFromTemplate({
+					token: this.token,
+					fileName,
 					templatePath: this.selectedTemplate.fileid === -1 ? undefined : this.selectedTemplate?.filename,
 					templateType: this.selectedTemplate.fileid === -1 ? undefined : this.selectedTemplate?.templateType,
 				})
-				fileData = response.data.ocs.data
 			} catch (error) {
 				console.error('Error while creating file', error)
 				if (error?.response?.data?.ocs?.meta?.message) {
@@ -230,8 +223,6 @@ export default {
 				this.loading = false
 				return
 			}
-
-			await this.uploadStore.shareFile({ token: this.token, path: filePath })
 
 			this.loading = false
 
