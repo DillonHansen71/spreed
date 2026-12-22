@@ -8,6 +8,7 @@ import { cloneDeep } from 'es-toolkit'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, test } from 'vitest'
 import { createStore } from 'vuex'
+import IconTimerOutline from 'vue-material-design-icons/TimerOutline.vue'
 import TopBar from './TopBar.vue'
 import router from '../../__mocks__/router.js'
 import { ATTENDEE, CONVERSATION, PARTICIPANT } from '../../constants.ts'
@@ -19,6 +20,7 @@ const TOKEN = 'XXTOKENXX'
 describe('TopBar.vue', () => {
 	let store
 	let activityStore
+	let conversation
 
 	/**
 	 * @param {number} attendeeId Unique attendee id
@@ -81,7 +83,7 @@ describe('TopBar.vue', () => {
 		setActivePinia(createPinia())
 		activityStore = useParticipantActivityStore()
 
-		const conversation = {
+		conversation = {
 			token: TOKEN,
 			displayName: 'Team call',
 			type: CONVERSATION.TYPE.GROUP,
@@ -129,5 +131,22 @@ describe('TopBar.vue', () => {
 		const wrapper = await mountTopBar()
 
 		expect(findBadge(wrapper).text()).toBe('3')
+	})
+
+	test('shows expiration icon next to the conversation name', async () => {
+		conversation.messageExpiration = 604800
+
+		const wrapper = await mountTopBar()
+
+		const icon = wrapper.find('.conversation-header__title').findComponent(IconTimerOutline)
+		expect(icon.attributes('aria-label')).toBe('Message expiration set: 1 week')
+	})
+
+	test('shows no expiration icon when expiration is off', async () => {
+		conversation.messageExpiration = 0
+
+		const wrapper = await mountTopBar()
+
+		expect(wrapper.findComponent(IconTimerOutline).exists()).toBe(false)
 	})
 })

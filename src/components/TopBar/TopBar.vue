@@ -61,9 +61,15 @@
 				<div
 					class="conversation-header__text"
 					:class="{ 'conversation-header__text--offline': isOffline }">
-					<p class="title">
-						{{ conversation.displayName }}
-					</p>
+					<div class="conversation-header__title">
+						<p class="title">
+							{{ conversation.displayName }}
+						</p>
+						<IconTimerOutline
+							v-if="conversation.messageExpiration > 0"
+							:size="16"
+							:title="messageExpirationLabel" />
+					</div>
 					<p
 						v-if="showUserStatusAsDescription"
 						class="description"
@@ -190,6 +196,7 @@ import IconChevronRight from 'vue-material-design-icons/ChevronRight.vue'
 import IconClockOutline from 'vue-material-design-icons/ClockOutline.vue'
 import IconMagnify from 'vue-material-design-icons/Magnify.vue'
 import IconShieldLockOutline from 'vue-material-design-icons/ShieldLockOutline.vue'
+import IconTimerOutline from 'vue-material-design-icons/TimerOutline.vue'
 import BreakoutRoomsEditor from '../BreakoutRoomsEditor/BreakoutRoomsEditor.vue'
 import CalendarEventsDialog from '../CalendarEventsDialog.vue'
 import ConversationIcon from '../ConversationIcon.vue'
@@ -209,6 +216,7 @@ import { useGroupwareStore } from '../../stores/groupware.ts'
 import { useParticipantActivityStore } from '../../stores/participantActivity.ts'
 import { useSidebarStore } from '../../stores/sidebar.ts'
 import { isChannelConversation, isClassifiedConversation } from '../../utils/conversation.ts'
+import { formatMessageExpiration } from '../../utils/formattedTime.ts'
 import { getStatusMessage } from '../../utils/userStatus.ts'
 
 const canStartConversations = getTalkConfig('local', 'conversations', 'can-create')
@@ -240,6 +248,7 @@ export default {
 		IconClockOutline,
 		IconMagnify,
 		IconShieldLockOutline,
+		IconTimerOutline,
 	},
 
 	props: {
@@ -302,6 +311,12 @@ export default {
 
 		isClassified() {
 			return isClassifiedConversation(this.conversation)
+		},
+
+		messageExpirationLabel() {
+			return t('spreed', 'Message expiration set: {duration}', {
+				duration: formatMessageExpiration(this.conversation.messageExpiration),
+			})
 		},
 
 		showUserStatusAsDescription() {
@@ -603,6 +618,11 @@ export default {
 		&--offline {
 			color: var(--color-text-maxcontrast);
 		}
+	}
+	&__title {
+		display: flex;
+		align-items: center;
+		gap: var(--default-grid-baseline);
 	}
 	.title {
 		font-weight: 500;

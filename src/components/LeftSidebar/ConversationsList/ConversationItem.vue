@@ -338,6 +338,7 @@ import IconShieldLockOutline from 'vue-material-design-icons/ShieldLockOutline.v
 import IconStar from 'vue-material-design-icons/Star.vue' // Filled for better indication
 import IconTagMultipleOutline from 'vue-material-design-icons/TagMultipleOutline.vue'
 import IconTagOutline from 'vue-material-design-icons/TagOutline.vue'
+import IconTimerOutline from 'vue-material-design-icons/TimerOutline.vue'
 import IconTrashCanOutline from 'vue-material-design-icons/TrashCanOutline.vue'
 import IconVideo from 'vue-material-design-icons/Video.vue' // Filled for better indication
 import ConfirmDialog from '../../UIShared/ConfirmDialog.vue'
@@ -350,7 +351,7 @@ import { AVATAR, CONVERSATION, PARTICIPANT } from '../../../constants.ts'
 import { getTalkConfig, hasTalkFeature } from '../../../services/CapabilitiesManager.ts'
 import { useConversationTagsStore } from '../../../stores/conversationTags.ts'
 import { isClassifiedConversation } from '../../../utils/conversation.ts'
-import { formatDateTime, getDiffInDays } from '../../../utils/formattedTime.ts'
+import { formatDateTime, formatMessageExpiration, getDiffInDays } from '../../../utils/formattedTime.ts'
 import { copyConversationLinkToClipboard } from '../../../utils/handleUrl.ts'
 
 const supportsArchive = hasTalkFeature('local', 'archived-conversations-v2')
@@ -561,6 +562,14 @@ export default {
 			const indicators = []
 			if (this.showArchivedIndicator && this.item.isArchived) {
 				indicators.push({ component: IconArchiveOutline, text: t('spreed', 'Archived') })
+			}
+			if (this.item.messageExpiration > 0) {
+				indicators.push({
+					component: IconTimerOutline,
+					text: t('spreed', 'Message expiration set: {duration}', {
+						duration: formatMessageExpiration(this.item.messageExpiration),
+					}),
+				})
 			}
 			if (this.isMutePaused) {
 				indicators.push({ component: IconBellSleepOutline, text: t('spreed', 'Notifications paused') })

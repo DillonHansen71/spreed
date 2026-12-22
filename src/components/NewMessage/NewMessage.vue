@@ -87,6 +87,13 @@
 						:editMessage="!!messageToEdit" />
 				</div>
 
+				<!-- message expiration warning -->
+				<NcNoteCard
+					v-if="showExpirationWarning"
+					class="new-message-form__hint"
+					type="warning"
+					:text="expirationWarningText" />
+
 				<!-- scheduling message hint -->
 				<NcNoteCard
 					v-if="scheduleMessageTime"
@@ -395,7 +402,7 @@ import { useTokenStore } from '../../stores/token.ts'
 import { useUploadStore } from '../../stores/upload.ts'
 import { fetchClipboardContent } from '../../utils/clipboard.js'
 import { allowsGuestUploads } from '../../utils/conversation.ts'
-import { convertToUnix, ONE_DAY_IN_MS } from '../../utils/formattedTime.ts'
+import { convertToUnix, formatMessageExpiration, ONE_DAY_IN_MS } from '../../utils/formattedTime.ts'
 import { getCustomDateOptions } from '../../utils/getCustomDateOptions.ts'
 import { isCountedParticipant } from '../../utils/participants.ts'
 import {
@@ -810,6 +817,19 @@ export default {
 
 			// TRANSLATORS: "... sent tomorrow, <March 18, 2026>"
 			return t('spreed', 'Message will be sent {datetimeString}', { datetimeString })
+		},
+
+		showExpirationWarning() {
+			return this.conversation.messageExpiration > 0
+				&& !this.isReadOnly && !this.noChatPermission
+				&& !this.broadcast // breakout rooms do not inherit the message expiration
+				&& (!this.messageToEdit || this.showScheduledMessages) // sent messages keep their expiration when edited
+		},
+
+		expirationWarningText() {
+			return t('spreed', 'Message expiration set: {duration}', {
+				duration: formatMessageExpiration(this.conversation.messageExpiration),
+			})
 		},
 
 		participantCount() {

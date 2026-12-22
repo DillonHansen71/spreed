@@ -14,6 +14,7 @@ import IconArchiveOutline from 'vue-material-design-icons/ArchiveOutline.vue'
 import IconBellOffOutline from 'vue-material-design-icons/BellOffOutline.vue'
 import IconBellSleepOutline from 'vue-material-design-icons/BellSleepOutline.vue'
 import IconFileOutline from 'vue-material-design-icons/FileOutline.vue'
+import IconTimerOutline from 'vue-material-design-icons/TimerOutline.vue'
 import IconVideo from 'vue-material-design-icons/Video.vue'
 import ConversationIcon from '../../ConversationIcon.vue'
 import ConversationItem from './ConversationItem.vue'
@@ -234,6 +235,24 @@ describe('ConversationItem.vue', () => {
 			const wrapper = mountConversation(false)
 
 			expect(wrapper.find('.list-item-details__details').findComponent(IconArchiveOutline).exists()).toBe(false)
+		})
+	})
+
+	describe('message expiration indicator', () => {
+		test('renders indicator in details when expiration is set', () => {
+			item.messageExpiration = 604800
+			const wrapper = mountConversation(false)
+
+			const details = wrapper.find('.list-item-details__details')
+			expect(details.findComponent(IconTimerOutline).exists()).toBe(true)
+			expect(details.text()).toContain('Message expiration set: 1 week')
+		})
+
+		test('renders no indicator when expiration is off', () => {
+			item.messageExpiration = 0
+			const wrapper = mountConversation(false)
+
+			expect(wrapper.findComponent(IconTimerOutline).exists()).toBe(false)
 		})
 	})
 

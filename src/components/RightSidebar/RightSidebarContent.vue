@@ -25,9 +25,9 @@ import NcIconSvgWrapper from '@nextcloud/vue/components/NcIconSvgWrapper'
 import IconAccountOutline from 'vue-material-design-icons/AccountOutline.vue'
 import IconArrowLeft from 'vue-material-design-icons/ArrowLeft.vue'
 import IconClockOutline from 'vue-material-design-icons/ClockOutline.vue'
-import IconDeleteClockOutline from 'vue-material-design-icons/DeleteClockOutline.vue'
 import IconLink from 'vue-material-design-icons/Link.vue'
 import IconOfficeBuildingOutline from 'vue-material-design-icons/OfficeBuildingOutline.vue'
+import IconTimerOutline from 'vue-material-design-icons/TimerOutline.vue'
 import IconWeb from 'vue-material-design-icons/Web.vue'
 import CalendarEventSmall from '../UIShared/CalendarEventSmall.vue'
 import LocalTime from '../UIShared/LocalTime.vue'
@@ -165,7 +165,7 @@ const profileInformation = computed(() => {
 	if (isMessageExpirationSet.value) {
 		fields.push({
 			key: 'expiration',
-			icon: IconDeleteClockOutline,
+			icon: IconTimerOutline,
 			label: t('spreed', 'Message expiration set: {duration}', { duration: messageExpirationDuration.value }),
 			onClick: isModerator.value ? openModerationSettings : undefined,
 		})

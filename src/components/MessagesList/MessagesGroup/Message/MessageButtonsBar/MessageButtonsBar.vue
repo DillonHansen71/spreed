@@ -81,7 +81,7 @@
 						class="label-timestamp"
 						:name="expirationLabel">
 						<template #icon>
-							<IconDeleteClockOutline :size="20" />
+							<IconTimerOutline :size="20" />
 						</template>
 						{{ expirationDateTime }}
 					</NcActionText>
@@ -457,7 +457,6 @@ import IconClockEditOutline from 'vue-material-design-icons/ClockEditOutline.vue
 import IconClockOutline from 'vue-material-design-icons/ClockOutline.vue'
 import IconCloseCircleOutline from 'vue-material-design-icons/CloseCircleOutline.vue'
 import IconContentCopy from 'vue-material-design-icons/ContentCopy.vue'
-import IconDeleteClockOutline from 'vue-material-design-icons/DeleteClockOutline.vue'
 import IconDotsHorizontal from 'vue-material-design-icons/DotsHorizontal.vue'
 import IconEmoticonOutline from 'vue-material-design-icons/EmoticonOutline.vue'
 import IconFileOutline from 'vue-material-design-icons/FileOutline.vue'
@@ -469,6 +468,7 @@ import IconPencilOutline from 'vue-material-design-icons/PencilOutline.vue'
 import IconUnpin from 'vue-material-design-icons/PinOffOutline.vue'
 import IconPin from 'vue-material-design-icons/PinOutline.vue'
 import IconPlus from 'vue-material-design-icons/Plus.vue'
+import IconTimerOutline from 'vue-material-design-icons/TimerOutline.vue'
 import IconTranslate from 'vue-material-design-icons/Translate.vue'
 import IconTrashCanOutline from 'vue-material-design-icons/TrashCanOutline.vue'
 import MessageTranslateDialog from './MessageTranslateDialog.vue'
@@ -524,7 +524,6 @@ export default {
 		IconClockEditOutline,
 		IconClockOutline,
 		IconContentCopy,
-		IconDeleteClockOutline,
 		IconDotsHorizontal,
 		IconTrashCanOutline,
 		IconEmoticonOutline,
@@ -536,6 +535,7 @@ export default {
 		IconPencilOutline,
 		IconPin,
 		IconPlus,
+		IconTimerOutline,
 		IconArrowLeftTop,
 		IconArrowRightTop,
 		IconTranslate,
